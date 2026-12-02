@@ -2,38 +2,25 @@
 @tailwind components;
 @tailwind utilities;
 
-/* :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+:root { color-scheme: dark; }
+html { background: #061126; }
+body { overflow-x: hidden; }
+
+@layer components {
+  .section-shell { @apply mx-auto w-full max-w-7xl px-5 py-20 sm:px-8 md:py-28; }
+  .glass-card { @apply rounded-2xl border border-white/10 bg-white/[.035] shadow-2xl shadow-black/10 backdrop-blur-sm; }
+  .pill { @apply rounded-full border border-cyan-300/[.15] bg-cyan-300/[.06] px-3 py-2; }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
+.grid-overlay {
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: radial-gradient(circle at center, black, transparent 80%);
 }
 
-body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
-} */
-
-html {
-  --line-color: #e5e7eb;
-}
-
-html.dark {
-  --line-color: rgba(255, 255, 255, 0.2);
-}
-
-.borderBlack {
-  @apply border border-black/10;
-}
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #061126; }
+::-webkit-scrollbar-thumb { background: #17304f; border: 2px solid #061126; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #1e4b69; }

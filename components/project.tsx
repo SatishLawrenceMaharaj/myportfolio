@@ -1,100 +1,44 @@
 "use client";
 
-import { useRef } from "react";
-import { projectsData } from "@/lib/data";
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { FaReact } from "react-icons/fa";
+import { motion } from "framer-motion";
+import { BsArrowUpRight, BsGithub } from "react-icons/bs";
+import { projectsData } from "@/lib/data";
 
+type ProjectProps = (typeof projectsData)[number] & { index: number };
 
-type ProjectProps = (typeof projectsData)[number];
-
-export default function Project({
-    title,
-    description,
-    tags,
-    imageUrl,
-    git,
-    url
-}: ProjectProps) {
-    const ref = useRef<HTMLDivElement>(null);
-    const { scrollYProgress } = useScroll({
-        target: ref,
-        offset: ["0 1", "1.33 1"],
-    });
-    const scaleProgess = useTransform(scrollYProgress, [0, 1], [0.8, 1]);
-    const opacityProgess = useTransform(scrollYProgress, [0, 1], [0.6, 1]);
-
-    const codeSymbol = `&lt;/&gt;`;
-
-    const buttonclick = () => {
-        window.open(git, "_blank");
-    };
-
-    const buttonclicklive = () => {
-        window.open(url, "_blank");
-    };
-
-
-    return (
-        <motion.div
-            ref={ref}
-            style={{
-                scale: scaleProgess,
-                opacity: opacityProgess,
-            }}
-            className="group mb-3 sm:mb-8 last:mb-0"
-        >
-            <section className="bg-slate-400 max-w-[42rem] border border-black/5 rounded-lg overflow-hidden sm:pr-8 relative sm:h-[20rem] hover:bg-slate-500 transition sm:group-even:pl-8 dark:text-white ">
-                <div className="pt-4 pb-7 px-5 sm:pl-10 sm:pr-2 sm:pt-10 sm:max-w-[50%] flex flex-col h-full sm:group-even:ml-[18rem]">
-                    <h3 className="text-2xl font-semibold">{title}</h3>
-                    <p className="mt-2 leading-relaxed text-gray-700 dark:text-white/70">
-                        {description}
-                    </p>
-                    <ul className="flex flex-wrap mt-4 gap-2 sm:mt-auto">
-                        {tags.map((tag, index) => (
-                            <li
-                                className="bg-black/[0.7] px-3 py-1 text-[0.7rem] uppercase tracking-wider text-white rounded-full dark:text-white/70"
-                                key={index}
-                            >
-                                {tag}
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-                <Image
-                    src={imageUrl}
-                    alt="Project I worked on"
-                    quality={95}
-                    className="absolute hidden sm:block bottom-0 -right-40 w-[28.25rem] rounded-t-lg shadow-2xl
-                    transition 
-                    group-hover:scale-[1.04]
-                    group-hover:-translate-x-3
-                    group-hover:translate-y-3
-                    group-hover:-rotate-2
-
-                    group-even:group-hover:translate-x-3
-                    group-even:group-hover:translate-y-3
-                    group-even:group-hover:rotate-2
-
-                    group-even:right-[initial] group-even:-left-40"
-                />
-                <button
-                    className="absolute bottom-2 left-2 bg-white text-black font-extrabold p-2 rounded-full flex items-center"
-                    onClick={buttonclick}
-                    title="Git Code" 
-                >
-                    <span dangerouslySetInnerHTML={{ __html: codeSymbol }} />
-                </button>
-
-                <button
-                    className="absolute top-2 right-2 bg-black text-slate-50 font-extrabold p-2 rounded-full flex items-center"
-                    onClick={buttonclicklive}
-                    title="Live Website"
-                >
-                    <span className="text-xl">→</span>
-                </button>
-            </section>
-        </motion.div>
-    );
+export default function Project({ title, description, tags, imageUrl, git, url, featured, index }: ProjectProps) {
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: .5, delay: Math.min(index * .05, .2) }}
+      viewport={{ once: true, amount: .2 }}
+      className={`group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[.035] shadow-2xl shadow-black/10 ${featured ? "md:col-span-2" : ""}`}
+    >
+      <div className={`grid h-full ${featured ? "md:grid-cols-[1fr_1.1fr]" : ""}`}>
+        <div className="relative z-10 flex min-h-[270px] flex-col p-6 md:p-8">
+          <div className="mb-6 flex items-start justify-between gap-4">
+            <div>
+              <p className="mb-2 text-[11px] font-bold uppercase tracking-[.22em] text-cyan-300">{featured ? "Featured build" : "Selected project"}</p>
+              <h3 className="text-2xl font-semibold tracking-tight text-white">{title}</h3>
+            </div>
+            <div className="flex gap-2">
+              <a aria-label={`${title} source code`} href={git} target="_blank" className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition hover:border-cyan-300/30 hover:text-cyan-200"><BsGithub /></a>
+              <a aria-label={`${title} live project`} href={url} target="_blank" className="grid h-10 w-10 place-items-center rounded-xl bg-cyan-300 text-[#07152b] transition hover:scale-105"><BsArrowUpRight /></a>
+            </div>
+          </div>
+          <p className="max-w-xl text-sm leading-7 text-slate-400">{description}</p>
+          <div className="mt-auto flex flex-wrap gap-2 pt-8">
+            {tags.map((tag) => <span key={tag} className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] font-semibold text-slate-300">{tag}</span>)}
+          </div>
+        </div>
+        <div className={`relative min-h-[230px] overflow-hidden border-t border-white/10 ${featured ? "md:border-l md:border-t-0" : ""}`}>
+          <div className="absolute inset-0 bg-gradient-to-br from-cyan-300/10 via-transparent to-blue-500/10" />
+          <Image src={imageUrl} alt={`${title} preview`} fill quality={90} className="object-cover object-top opacity-80 transition duration-700 group-hover:scale-[1.045] group-hover:opacity-100" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#061126]/90 via-transparent to-transparent" />
+        </div>
+      </div>
+    </motion.article>
+  );
 }

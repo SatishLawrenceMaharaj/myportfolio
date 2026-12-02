@@ -1,35 +1,32 @@
-import './globals.css'
-import { Inter } from 'next/font/google'
+import "./globals.css";
+import { Inter } from "next/font/google";
 import ActiveSectionContextProvider from "@/context/active-section-context";
-import Header from '@/components/header';
-import ThemeContextProvider from '@/context/theme-context';
-import Footer from '@/components/footer';
+import Header from "@/components/header";
+import Footer from "@/components/footer";
 
-const inter = Inter({ subsets: ['latin'] })
+const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
-  title: 'Satish Maharaj | Personal Portfolio',
-  description: 'Computer Scientist | Software Engineer | Full Stack Software Developer',
-}
+  title: "Satish Maharaj | DevOps Engineer · Cloud & Platform Engineering",
+  description: "Portfolio of Satish Maharaj - DevOps Engineer, cloud and platform engineering professional working across AWS, Azure, Infrastructure as Code, CI/CD and software engineering.",
+};
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="!scroll-smooth">
-      <body className={`${inter.className} bg-slate-100 text-gray-950 relative pt-28 sm:pt-36`}>
-        <div className="bg-[#fbe2e3] absolute top-[-6rem] -z-10 right-[11rem] h-[31.25rem] w-[31.25rem] rounded-full blur-[10rem] sm:w-[68.75rem]"></div>
-        <div className="bg-[#dbd7fb] absolute top-[-1rem] -z-10 left-[-35rem] h-[31.25rem] w-[50rem] rounded-full blur-[10rem] sm:w-[68.75rem] md:left-[-33rem] lg:left-[-28rem] xl:left-[-15rem] 2xl:left-[-5rem]"></div>
-        <ThemeContextProvider>
-          <ActiveSectionContextProvider>
-            <Header />
-            {children}
-            <Footer/>
-          </ActiveSectionContextProvider>
-        </ThemeContextProvider>
+    <html lang="en" className="scroll-smooth">
+      <body className={`${inter.className} min-h-screen bg-[#061126] text-slate-100 antialiased selection:bg-cyan-300 selection:text-[#061126]`}>
+        <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+          <div className="absolute left-[-12rem] top-[-12rem] h-[34rem] w-[34rem] rounded-full bg-blue-600/10 blur-[120px]" />
+          <div className="absolute right-[-8rem] top-[18rem] h-[30rem] w-[30rem] rounded-full bg-cyan-400/[.07] blur-[120px]" />
+          <div className="absolute bottom-[-12rem] left-[38%] h-[34rem] w-[34rem] rounded-full bg-sky-600/[.07] blur-[130px]" />
+          <div className="grid-overlay absolute inset-0 opacity-30" />
+        </div>
+        <ActiveSectionContextProvider>
+          <Header />
+          {children}
+          <Footer />
+        </ActiveSectionContextProvider>
       </body>
     </html>
-  )
+  );
 }

@@ -1,65 +1,118 @@
 "use client";
 
-import React from "react";
+import Link from "next/link";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { links } from "@/lib/data";
-import Link from "next/link";
-import clsx from "clsx";
 import { useActiveSectionContext } from "@/context/active-section-context";
+import clsx from "clsx";
+import { BsArrowUpRight, BsList, BsXLg } from "react-icons/bs";
 
 export default function Header() {
-    const { activeSection, setActiveSection, setTimeOfLastClick } =
-        useActiveSectionContext();
+  const { activeSection, setActiveSection, setTimeOfLastClick } = useActiveSectionContext();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-    return (
-        <header className="z-[999] relative">
-            <motion.div
-                className="fixed top-0 left-1/2 h-[4.5rem] w-full rounded-none border border-white border-opacity-40 bg-white bg-opacity-80 shadow-lg shadow-black/[0.03] backdrop-blur-[0.5rem] sm:top-6 sm:h-[3.25rem] sm:w-[36rem] sm:rounded-full dark:bg-gray-950 dark:border-black/40 dark:bg-opacity-75"
-                initial={{ y: -100, x: "-50%", opacity: 0 }}
-                animate={{ y: 0, x: "-50%", opacity: 1 }}
-            ></motion.div>
+  function navigateToSection(name: (typeof links)[number]["name"]) {
+    setActiveSection(name);
+    setTimeOfLastClick(Date.now());
+    setIsMenuOpen(false);
+  }
 
-            <nav className="flex fixed top-[0.15rem] left-1/2 h-12 -translate-x-1/2 py-2 sm:top-[1.7rem] sm:h-[initial] sm:py-0">
-                <ul className="flex w-[22rem] flex-wrap items-center justify-center gap-y-1 text-[0.9rem] font-medium text-gray-500 sm:w-[initial] sm:flex-nowrap sm:gap-5">
-                    {links.map((link) => (
-                        <motion.li
-                            className="h-3/4 flex items-center justify-center relative"
-                            key={link.hash}
-                            initial={{ y: -100, opacity: 0 }}
-                            animate={{ y: 0, opacity: 1 }}
-                        >
-                            <Link
-                                className={clsx(
-                                    "flex w-full items-center justify-center px-3 py-3 hover:text-gray-950 transition dark:text-gray-300 dark:hover:text-gray-100",
-                                    {
-                                        "text-gray-950 dark:text-gray-200":
-                                            activeSection === link.name,
-                                    }
-                                )}
-                                href={link.hash}
-                                onClick={() => {
-                                    setActiveSection(link.name);
-                                    setTimeOfLastClick(Date.now());
-                                }}
-                            >
-                                {link.name}
-
-                                {link.name === activeSection && (
-                                    <motion.span
-                                        className="bg-gray-100 rounded-full absolute inset-0 -z-10 dark:bg-gray-800 dark:text-gray-100"
-                                        layoutId="activeSection"
-                                        transition={{
-                                            type: "spring",
-                                            stiffness: 380,
-                                            damping: 30,
-                                        }}
-                                    ></motion.span>
-                                )}
-                            </Link>
-                        </motion.li>
-                    ))}
-                </ul>
-            </nav>
-        </header>
-    );
+  return (
+    <header className="fixed inset-x-0 top-0 z-50">
+      <motion.nav
+        initial={{ y: -30, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        aria-label="Main navigation"
+        className="border-b border-white/[.08] bg-[#061126]/90 backdrop-blur-md"
+      >
+        <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between px-5 sm:px-8">
+          <Link
+            href="#home"
+            className="flex items-center gap-3"
+            onClick={() => navigateToSection("Home")}
+          >
+            <span className="text-[15px] font-semibold tracking-[-.02em] text-slate-100">
+              Satish Maharaj
+            </span>
+            <span className="hidden border-l border-white/15 pl-3 text-xs text-slate-500 xl:block">
+              Software engineering · Cloud · DevOps
+            </span>
+          </Link>
+          <ul className="hidden items-center gap-3 md:flex xl:gap-5">
+            {links.map((link) => (
+              <li key={link.hash}>
+                <Link
+                  href={link.hash}
+                  onClick={() => navigateToSection(link.name)}
+                  aria-current={activeSection === link.name ? "location" : undefined}
+                  className={clsx(
+                    "relative block py-2 text-xs transition-colors",
+                    activeSection === link.name
+                      ? "text-white"
+                      : "text-slate-400 hover:text-slate-200",
+                  )}
+                >
+                  {link.name}
+                  {activeSection === link.name && (
+                    <motion.span
+                      layoutId="nav-active"
+                      className="absolute inset-x-0 -bottom-[16px] h-px bg-cyan-300"
+                    />
+                  )}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="flex items-center gap-5">
+            <a
+              href="/Satish_Maharaj_Resume_2026.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 border-b border-transparent pb-1 text-xs font-medium text-slate-200 transition hover:border-cyan-300/60 hover:text-cyan-200"
+            >
+              Resume
+              <BsArrowUpRight aria-hidden="true" className="text-[10px]" />
+            </a>
+            <button
+              type="button"
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-navigation"
+              aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+              onClick={() => setIsMenuOpen((open) => !open)}
+              className="inline-flex items-center gap-2 text-xs text-slate-300 md:hidden"
+            >
+              {isMenuOpen ? "Close" : "Menu"}
+              {isMenuOpen ? <BsXLg aria-hidden="true" /> : <BsList aria-hidden="true" className="text-base" />}
+            </button>
+          </div>
+        </div>
+        <ul
+          id="mobile-navigation"
+          className={clsx(
+            "border-t border-white/[.08] px-5 py-2 md:hidden sm:px-8",
+            isMenuOpen ? "block" : "hidden",
+          )}
+        >
+          {links.map((link) => (
+            <li key={link.hash}>
+              <Link
+                href={link.hash}
+                onClick={() => navigateToSection(link.name)}
+                aria-current={activeSection === link.name ? "location" : undefined}
+                className={clsx(
+                  "block border-l-2 py-3 pl-3 text-sm transition-colors",
+                  activeSection === link.name
+                    ? "border-cyan-300 text-white"
+                    : "border-transparent text-slate-400 hover:text-slate-200",
+                )}
+              >
+                {link.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </motion.nav>
+    </header>
+  );
 }

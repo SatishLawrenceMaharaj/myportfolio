@@ -1,16 +1,3 @@
-import React from "react";
-
 export default function Footer() {
-    return (
-        <footer className="p-4 text-center text-slate-100 bg-slate-400">
-            <small className="mb-2 block text-xs">
-                &copy; 2023 Satish Maharaj. All rights reserved.
-            </small>
-            <p className="text-xs">
-                <span className="font-semibold">About this website:</span> built with
-                React & Next.js (App Router & Server Actions), TypeScript, Tailwind CSS,
-                Framer Motion, React Email & Resend, Vercel hosting.
-            </p>
-        </footer>
-    );
+  return <footer className="border-t border-white/[.08] px-5 py-8 text-center text-xs text-slate-600"><p>© 2026 Satish Maharaj. Built with Next.js, TypeScript, Tailwind CSS, Framer Motion and a custom animated canvas experience.</p></footer>;
 }
